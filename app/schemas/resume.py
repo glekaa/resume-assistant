@@ -1,8 +1,24 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-class ResumeAnalysisRequest(BaseModel):
+
+class ResumeUploadResponse(BaseModel):
+    resume_id: str
+    filename: str
+    num_chunks: int
+    message: str
+
+
+class ResumeFeedbackResponse(BaseModel):
+    resume_id: str
+    feedback: str
+
+
+class JobMatchRequest(BaseModel):
     job_description: str
 
-class ResumeAnalysisResponse(BaseModel):
-    feedback: str
-    match_score: float | None = None
+
+class JobMatchResponse(BaseModel):
+    match_score: float = Field(ge=0, le=100)
+    strengths: list[str]
+    gaps: list[str]
+    recommendations: list[str]
