@@ -1,4 +1,5 @@
 from langchain_chroma import Chroma
+from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings
 
 from app.core.config import settings
@@ -17,17 +18,17 @@ class VectorStoreService:
             persist_directory=settings.chroma.PERSIST_DIR,
         )
 
-    def add_documents(self, documents, resume_id: str):
+    def add_documents(self, documents, resume_id: str) -> None:
         for doc in documents:
             doc.metadata["resume_id"] = resume_id
         self.vectorstore.add_documents(documents)
 
-    def query(self, query_text: str, resume_id: str, k: int = 5):
+    def query(self, query_text: str, resume_id: str, k: int = 5) -> list[Document]:
         results = self.vectorstore.similarity_search(
             query=query_text, k=k, filter={"resume_id": resume_id}
         )
         return results
 
-    def get_all_documents(self, resume_id: str):
+    def get_all_documents(self, resume_id: str) -> dict:
         results = self.vectorstore.get(where={"resume_id": resume_id})
         return results
