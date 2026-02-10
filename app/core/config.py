@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class OllamaSettings(BaseModel):
     OLLAMA_BASE_URL: str = "http://localhost:11434"
-    LLM_MODEL: str = "llama3.2"
+    LLM_MODEL: str = "qwen3:14b"
     EMBEDDING_MODEL: str = "bge-m3"
 
 

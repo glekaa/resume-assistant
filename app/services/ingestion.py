@@ -15,7 +15,7 @@ def split_documents(documents: list[Document]) -> list[Document]:
     return text_splitter.split_documents(documents)
 
 
-def ingest_pdf(file_bytes: bytes, filename: str) -> list[Document]:
+def ingest_pdf(file_bytes: bytes) -> list[Document]:
     blob = Blob.from_data(file_bytes, mime_type="application/pdf")
 
     parser = PyPDFParser()
