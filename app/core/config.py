@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class OllamaSettings(BaseModel):
-    OLLAMA_BASE_URL: str = "http://localhost:11434"
+    BASE_URL: str = "http://localhost:11434"
     LLM_MODEL: str = "qwen3:14b"
     EMBEDDING_MODEL: str = "bge-m3"
 
@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     ollama: OllamaSettings = OllamaSettings()
     chroma: ChromaSettings = ChromaSettings()
 
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", env_nested_delimiter="__")
 
 
 settings = Settings()
