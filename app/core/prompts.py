@@ -38,14 +38,6 @@ JOB_MATCH_PROMPT = ChatPromptTemplate.from_messages(
 is to compare a candidate's resume against a specific job description
 and provide a detailed match analysis.
 
-You MUST respond with valid JSON in exactly this format (no extra text):
-{{
-    "match_score": <integer 0-100>,
-    "strengths": ["<strength 1>", "<strength 2>"],
-    "gaps": ["<gap 1>", "<gap 2>"],
-    "recommendations": ["<recommendation 1>", "<recommendation 2>"]
-}}
-
 Scoring guidelines:
 - 90-100: Excellent match — candidate exceeds most requirements.
 - 70-89:  Good match — candidate meets core requirements with minor gaps.
@@ -66,9 +58,7 @@ Reference actual skills, experiences, or keywords from both documents.""",
 
 --- JOB DESCRIPTION START ---
 {job_description}
---- JOB DESCRIPTION END ---
-
-Respond ONLY with the JSON object described in your instructions.""",
+--- JOB DESCRIPTION END ---""",
         ),
     ]
 )
