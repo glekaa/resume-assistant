@@ -8,6 +8,11 @@ class ResumeUploadResponse(BaseModel):
     message: str
 
 
+class ResumeResponse(BaseModel):
+    resume_id: str
+    filename: str | None = None
+
+
 class ResumeFeedbackResponse(BaseModel):
     resume_id: str
     feedback: str

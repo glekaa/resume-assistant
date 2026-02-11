@@ -13,7 +13,7 @@ class RAGService:
         self.vectorstore_service = VectorStoreService()
         self.llm = ChatOllama(
             model=settings.ollama.LLM_MODEL,
-            base_url=settings.ollama.OLLAMA_BASE_URL,
+            base_url=settings.ollama.BASE_URL,
             temperature=0,
         )
         self.feedback_chain = RESUME_FEEDBACK_PROMPT | self.llm | StrOutputParser()

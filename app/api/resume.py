@@ -7,12 +7,20 @@ from app.schemas.resume import (
     JobMatchRequest,
     JobMatchResponse,
     ResumeFeedbackResponse,
+    ResumeResponse,
     ResumeUploadResponse,
 )
 from app.services.ingestion import ingest_pdf
 from app.services.rag import RAGService
 
 router = APIRouter(prefix="/api/resume", tags=["Resume"])
+
+
+@router.get("")
+async def get_resume_list(
+    rag_service: RAGService = Depends(get_rag_service),
+) -> list[ResumeResponse]:
+    return rag_service.vectorstore_service.list_resumes()
 
 
 @router.post("/upload")
@@ -28,7 +36,7 @@ async def upload_resume(
     resume_id = str(uuid.uuid4())
     file_bytes = await file.read()
     chunks = ingest_pdf(file_bytes)
-    rag_service.vectorstore_service.add_documents(chunks, resume_id)
+    rag_service.vectorstore_service.add_documents(chunks, resume_id, file.filename)
 
     return ResumeUploadResponse(
         resume_id=resume_id,
